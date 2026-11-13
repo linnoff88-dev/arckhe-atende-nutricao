@@ -8,6 +8,8 @@
 
 Landing page and step-by-step guide (PT/EN/ES): **https://inematds.github.io/atende-nutricao/guia/** · [English](https://inematds.github.io/atende-nutricao/guia/en/) · [Español](https://inematds.github.io/atende-nutricao/guia/es/)
 
+🎬 Video: https://www.youtube.com/watch?v=qwkQLYkiiXs
+
 A patient care system for **a single nutrition practice**, in Python 3 with the standard library and SQLite: appointment scheduling (first consultation and follow-ups, in person or online with a link provided by the staff), automatic confirmation, waiting list, scheduled follow-up, **meal plan** recorded by the nutritionist and queried by the patient in the conversation, **diary** (water, meals eaten/skipped, weight, meal photo by metadata) with opt-in reminders and goals, FAQ, human queue on Telegram, warning signs, campaigns with a minimum advertising safeguard, LGPD for health data, registrations, backup, and monthly export to the Recovery Panel of **Raio-X de Margem** (`clinica` package). Base: `atende-clinica`, adapted.
 
 **Status (10/19/2026): v0.8.0 implemented.** Backend, web chat (`/`) and staff area (`/equipe`), Evolution, Telegram, Docker, and VPS instructions; 99/99 tests pass, `verificar-limites.sh` → LIMITES OK and `verificar-independente.py` → INDEPENDENTE OK (includes `docker build` and healthcheck). Deployment to the VPS is done by the person in charge. Detailed status in `longrun/2026-10-05-nutri-v1/state.md`.
