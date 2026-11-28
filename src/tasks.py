@@ -80,7 +80,7 @@ class Tasks:
             if r['avisado'] or instant.date() < (timestamp(r['data'] + 'T00:00') - timedelta(days=d.config['retorno_aviso_dias'])).date():
                 continue
             p = d.get('pacientes', r['paciente_id'])
-            if self.output(p, 'retorno', f"É hora de agendar seu retorno de {d.get('servicos', r['servico'])['nome']}.", instant):
+            if self.output(p, 'retorno', f"é hora de agendar seu retorno de {d.get('servicos', r['servico'])['nome']}.", instant):
                 r['avisado'] = True
                 d.save('retornos', r)
                 count += 1

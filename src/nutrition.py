@@ -82,7 +82,7 @@ class Nutrition:
 
     def chat_record(self, p, text):
         if not p:
-            return 'É necessário seu cadastro para registrar o diário.'
+            return 'é necessário seu cadastro para registrar o diário.'
         pid, words = p['id'], set(text.split())
         number = re.search(r'\d+(?:[.,]\d+)?', text)
         if words & {'kg', 'quilo', 'quilos', 'peso', 'pesei', 'pesando'} and number:
@@ -100,7 +100,7 @@ class Nutrition:
             day = now().strftime('%Y-%m-%d')
             total = self.diary(pid, {'de': day, 'ate': day})['resumo']['agua_copos']
             goal = self.goals(pid)['meta_agua_copos']
-            return f"Água registrada: {total} de {goal} copos." if goal else f"Água registrada: {total} copos."
+            return f"água registrada: {total} de {goal} copos." if goal else f"água registrada: {total} copos."
         plan = self.active(pid)
         if not plan:
             return 'Peça ao nutricionista para registrar seu plano alimentar.'

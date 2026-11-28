@@ -69,7 +69,7 @@ class Evolution:
                                     message_id=identifier, origem='whatsapp')
                 responses = ['Foto registrada no diário.']
             else:
-                responses = ['É necessário um cadastro para registrar a foto.']
+                responses = ['é necessário um cadastro para registrar a foto.']
             self.history(number, caption or '[foto]', responses)
         else:
             extended = message.get('extendedTextMessage') or {}

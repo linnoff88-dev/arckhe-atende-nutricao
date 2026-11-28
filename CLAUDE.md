@@ -2,7 +2,7 @@
 
 Sistema de atendimento ao paciente para um consultório de nutrição: agenda (presencial/online), confirmação, lista de espera, retorno, plano alimentar, diário (água, refeições, peso, foto por metadados) com lembretes e metas, FAQ, fila humana, sinais de alerta, campanhas com trava mínima, LGPD de dado de saúde, WhatsApp pela Evolution, equipe pelo Telegram e exportação para o Painel do Raio-X de Margem (pacote `clinica`).
 
-- Repo local (sem remoto ainda). Autor de commit: `inematds <inematds@gmail.com>` (config local).
+- Repo local (sem remoto ainda). Autor de commit: `linnoff88-dev <linnoff88-dev@gmail.com>` (config local).
 - **Contrato:** `docs/ESPECIFICACAO.md`. Testes caixa-preta em `tests/` (pytest sobe `./atende serve --porta 0`). Contrato e testes são **protegidos** durante a execução longa — só humano altera, e aí recongela o hash (`longrun/.../congelar.sh`).
 - Decisões pendentes: `docs/DECISOES-ABERTAS.md` (⚠ trava do CFN é mínimo comum: o dono confirma antes de publicar campanha). Relação com o Raio-X: `docs/MAPA-RAIO-X.md`.
 - Execução longa: `longrun/2026-10-05-nutri-v1/` (método em `~/projetos/execucao-longa`). Como rodar: `README.md`, seção "Como rodar no seu ambiente".

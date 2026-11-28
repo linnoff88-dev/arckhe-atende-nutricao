@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Atende Nutrição](guia/assets/banner.jpg)](https://inematds.github.io/atende-nutricao/guia/)
+[![Atende Nutrição](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/atende-nutricao/guia/)
 
 ## 📖 Guía de uso
 
-Landing y guía paso a paso (PT/EN/ES): **https://inematds.github.io/atende-nutricao/guia/** · [English](https://inematds.github.io/atende-nutricao/guia/en/) · [Español](https://inematds.github.io/atende-nutricao/guia/es/)
+Landing y guía paso a paso (PT/EN/ES): **https://linnoff88-dev.github.io/atende-nutricao/guia/** · [English](https://linnoff88-dev.github.io/atende-nutricao/guia/en/) · [Español](https://linnoff88-dev.github.io/atende-nutricao/guia/es/)
 
 🎬 Video: https://www.youtube.com/watch?v=qwkQLYkiiXs
 
@@ -38,7 +38,7 @@ Lo que queda fuera de la v1 está en la sección 14 de la especificación.
 ### 1. Comprobar las pruebas
 
 ```sh
-git clone https://github.com/inematds/atende-nutricao && cd atende-nutricao
+git clone https://github.com/linnoff88-dev/atende-nutricao && cd atende-nutricao
 python3 -m pytest -q tests/ | tail -n 1     # 99 passed
 ./atende --help                             # serve, raiox, backup, restaurar
 ```

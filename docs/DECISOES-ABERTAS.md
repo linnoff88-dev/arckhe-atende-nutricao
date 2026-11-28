@@ -4,7 +4,7 @@ Cada item tem uma **proposta padrão já aplicada** na especificação e nos tes
 
 | # | Decisão | Proposta padrão | Por quê |
 |---|---|---|---|
-| 1 | Nome do projeto / repo | `atende-nutricao` (pasta e futuro repo `inematds/atende-nutricao`) | regra: repo = nome da pasta |
+| 1 | Nome do projeto / repo | `atende-nutricao` (pasta e futuro repo `linnoff88-dev/atende-nutricao`) | regra: repo = nome da pasta |
 | 2 ⚠ | Linguagem | **Python 3, só biblioteca padrão** (`http.server` + `sqlite3`) | mesma pilha do `atende-clinica` (93/93 em 7 ciclos). Testes são caixa-preta (HTTP/CLI): trocar de linguagem não invalida os testes, mas exige ajustar `verificar-limites.sh`, `goal.md` e `prompt.md` antes de congelar |
 | 3 | Canais v1 | chat web + **WhatsApp pela Evolution API** (simulado quando não configurado); equipe pelo **Telegram** e página `/equipe` | igual ao atende-clinica; Evolution e Telegram reais ficam com o dono (credenciais dele) |
 | 4 ⚠ | **Trava de campanha (CFN)** | só o **mínimo comum seguro**: `promessa_resultado` (garantido, garantia de resultado, resultado garantido, garantimos, 100%) e `antes_depois`. Nenhum artigo do CFN citado | o Raio-X pesquisou CFM, CFO e COFFITO, **não o CFN** (`servicos-pesquisa-2026-10.md`); inventar artigo seria pior do que travar pouco. **O dono confirma as regras do CFN (publicidade do nutricionista) antes de publicar qualquer campanha**; se houver regra de preço/promoção/depoimento, entram como códigos novos (⚠ contrato) |
@@ -22,7 +22,7 @@ Cada item tem uma **proposta padrão já aplicada** na especificação e nos tes
 | 16 | Idioma | **só PT no v1** | EN/ES depois, pelo processo trilíngue já testado (relatórios do WiFi) |
 | 17 | Quem executa | **headless: `loop-longrun.sh` com Codex `gpt-6-astra`** (`loop.env` já leva `CODEX_ARGS="-c sandbox_workspace_write.network_access=true"`, sem isso o sandbox bloqueia até socket em 127.0.0.1). Alternativa: `/goal` no Codex TUI ou no Claude Code (`prompt-goal-*.md`) | rota testada no atende-clinica |
 | 18 | Tetos | 20 ciclos × 30 min, 8 GB por ciclo, parar após 3 ciclos sem avanço | ~10 h no pior caso; o atende-clinica (93 testes) fechou em 7 ciclos (~1 h); aqui são 99 testes e mais regras de conversa |
-| 19 | GitHub / VPS | **não criar agora**; repo local, deploy na VPS pelo dono com o README. Criar `inematds/atende-nutricao` + guia só depois do v1 aprovado | criar repo é ação externa → o dono confirma |
+| 19 | GitHub / VPS | **não criar agora**; repo local, deploy na VPS pelo dono com o README. Criar `linnoff88-dev/atende-nutricao` + guia só depois do v1 aprovado | criar repo é ação externa → o dono confirma |
 
 ## Perguntas que só o dono responde
 
@@ -31,7 +31,7 @@ Cada item tem uma **proposta padrão já aplicada** na especificação e nos tes
 - **CFN:** quais regras de publicidade do nutricionista valem para campanha (preço? promoção? depoimento? "antes e depois"?). Sem a resposta, a trava fica no mínimo da decisão 4 e **nenhuma campanha deve ser publicada**.
 - As **palavras de alerta** (decisão 6) estão boas para o público do consultório? Quer tirar `laxante`/`compulsao` da lista alta ou acrescentar outras?
 - Quer **meta de peso** (peso alvo) visível ao paciente? Hoje não existe de propósito (decisão 7).
-- A página `/equipe` deve ser só funcional (padrão) ou já com o visual INEMA?
+- A página `/equipe` deve ser só funcional (padrão) ou já com o visual ARCKHé AI?
 
 ## Resposta do dono (19/10/2026)
 
