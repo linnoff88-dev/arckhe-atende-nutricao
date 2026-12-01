@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Atende Nutrição](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-atende-nutricao/guia/)
+[![Atende Nutrição](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-atende-nutricao/guia/index.html)
 
 ## 📖 Guia de uso
 
