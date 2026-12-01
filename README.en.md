@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Atende Nutrição](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/atende-nutricao/guia/)
+[![Atende Nutrição](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-atende-nutricao/guia/)
 
 ## 📖 User guide
 
-Landing page and step-by-step guide (PT/EN/ES): **https://linnoff88-dev.github.io/atende-nutricao/guia/** · [English](https://linnoff88-dev.github.io/atende-nutricao/guia/en/) · [Español](https://linnoff88-dev.github.io/atende-nutricao/guia/es/)
+Landing page and step-by-step guide (PT/EN/ES): **https://linnoff88-dev.github.io/arckhe-atende-nutricao/guia/** · [English](https://linnoff88-dev.github.io/arckhe-atende-nutricao/guia/en/) · [Español](https://linnoff88-dev.github.io/arckhe-atende-nutricao/guia/es/)
 
 🎬 Video: https://www.youtube.com/watch?v=qwkQLYkiiXs
 
@@ -38,7 +38,7 @@ What is left out of v1 is in section 14 of the specification.
 ### 1. Check the tests
 
 ```sh
-git clone https://github.com/linnoff88-dev/atende-nutricao && cd atende-nutricao
+git clone https://github.com/linnoff88-dev/arckhe-atende-nutricao && cd atende-nutricao
 python3 -m pytest -q tests/ | tail -n 1     # 99 passed
 ./atende --help                             # serve, raiox, backup, restaurar
 ```

@@ -31,7 +31,7 @@ Cada item tem uma **proposta padrão já aplicada** na especificação e nos tes
 - **CFN:** quais regras de publicidade do nutricionista valem para campanha (preço? promoção? depoimento? "antes e depois"?). Sem a resposta, a trava fica no mínimo da decisão 4 e **nenhuma campanha deve ser publicada**.
 - As **palavras de alerta** (decisão 6) estão boas para o público do consultório? Quer tirar `laxante`/`compulsao` da lista alta ou acrescentar outras?
 - Quer **meta de peso** (peso alvo) visível ao paciente? Hoje não existe de propósito (decisão 7).
-- A página `/equipe` deve ser só funcional (padrão) ou já com o visual ARCKHé AI?
+- A página `/equipe` deve ser só funcional (padrão) ou já com o visual ARCKHÉ AI?
 
 ## Resposta do dono (19/10/2026)
 
