@@ -1,47 +1,73 @@
-<!doctype html><html lang="pt-BR"><head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Equipe · Nutrição</title><link rel="stylesheet" href="/web/style.css"><script src="/web/equipe.js" defer></script><style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head><body>
-<header><h1>Nutrição · Equipe</h1><a href="/">Chat do paciente</a></header><main>
-<section id="login"><h2>Acessar o consultório</h2><form id="login-form"><label>Token da equipe<input id="token" type="password" required autocomplete="off"></label><button>Entrar</button></form><p class="muted">O token fica apenas nesta página e é apagado ao sair ou recarregar.</p></section>
-<p id="status" role="status" class="notice" aria-live="polite"></p>
-<div id="workspace" hidden><div class="row"><nav aria-label="áreas da equipe"><a href="#agenda">Agenda</a><a href="#pacientes">Pacientes e plano</a><a href="#fila-humano">Fila humana</a><a href="#saida">Caixa de saída</a><a href="#faq">FAQ</a></nav><button id="logout" class="secondary">Sair</button></div>
-<section id="agenda"><h2>Agenda</h2><form id="agenda-filter"><label>Dia<input id="agenda-date" type="date" required></label><button>Consultar agenda</button></form><div id="agenda-list"></div>
-<details><summary>Novo agendamento</summary><form id="booking-form"><label>Paciente<select id="booking-patient" required></select></label><label>Serviço<select id="booking-service" required></select></label><label>Profissional<select id="booking-professional"><option value="">Primeiro disponível</option></select></label><label>Início<input id="booking-start" type="datetime-local" required></label><label>Modalidade<select id="booking-mode"><option value="presencial">Presencial</option><option value="online">Online</option></select></label><button>Agendar</button></form></details><div id="appointment-editor"></div></section>
-<section id="pacientes"><h2>Pacientes</h2><form id="patient-search"><label>Buscar por nome ou telefone<input id="search" type="search"></label><button>Buscar</button></form><div id="patient-list"></div><details><summary>Cadastrar paciente</summary><form id="patient-create"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telefone<input name="telefone" type="tel" required></label><label>E-mail<input name="email" type="email"></label><label>Nascimento<input name="nascimento" type="date"></label><label class="check"><input name="marketing" type="checkbox">Consentimento para campanhas</label><button>Cadastrar</button></form></details></section>
-<div id="patient-detail" hidden><h2 id="patient-title"></h2><div class="patient-layout">
-<section id="plano" class="full"><h2>Plano alimentar</h2><p>Preenchimento exclusivo pelo nutricionista. Salvar cria uma nova versão.</p><p id="plan-version"></p><form id="plan-form"><div id="meals" class="wide"></div><button type="button" id="add-meal" class="secondary">Adicionar refeição</button><label class="wide">Observações gerais<textarea id="plan-notes"></textarea></label><button>Salvar nova versão</button><button type="button" id="send-plan" class="secondary">Enviar plano ao paciente</button></form></section>
-<section id="diario" class="full"><h2>Diário e adesão</h2><form id="diary-filter"><label>De<input id="diary-from" type="date"></label><label>Até<input id="diary-until" type="date"></label><button>Filtrar diário</button></form><p id="diary-summary"></p><div id="diary-list"></div></section>
-<section id="pesos"><h2>Série de peso</h2><p id="weight-variation"></p><div id="weight-list"></div><form id="weight-form"><label>Peso (kg)<input id="weight" type="number" min="20" max="400" step="0.1" required></label><label>Data e hora (opcional)<input id="weight-date" type="datetime-local"></label><button>Registrar peso</button></form></section>
-<section id="metas"><h2>Metas e lembretes</h2><form id="goals-form"><label>Meta diária de copos (opcional)<input id="water-goal" type="number" min="1" step="1"></label><label>Horários de água, separados por vírgula<input id="water-times" placeholder="HH:MM, HH:MM"></label><label class="check"><input id="meal-reminders" type="checkbox">Lembretes das refeições autorizados</label><button>Salvar preferências</button></form></section>
-</div></div>
-<section id="fila-humano"><h2>Fila humana</h2><button id="refresh-queue" class="secondary">Atualizar fila</button><div id="queue-list"></div></section>
-<section id="saida"><h2>Caixa de saída</h2><div class="actions"><button id="refresh-output" class="secondary">Atualizar saída</button><button id="run-tasks">Rodar confirmações e lembretes</button></div><div id="output-list"></div></section>
-<section id="faq"><h2>Perguntas frequentes</h2><div id="faq-list"></div><details><summary>Adicionar orientação do consultório</summary><form id="faq-create"><label class="wide">Perguntas (uma por linha)<textarea id="faq-questions" required></textarea></label><label class="wide">Resposta<textarea id="faq-answer" required></textarea></label><button>Salvar orientação</button></form></details></section>
-</div></main></body></html>
+<!doctype html><html lang="pt-BR"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Equipe · Nutrição</title><link rel="stylesheet" href="/web/style.css"><script src="/web/equipe.js" defer="defer"></script><style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head><body> <header><h1>Nutrição · Equipe</h1><a href="/">Chat do paciente</a></header><main> <section id="login"><h2>Acessar o consultório</h2><form id="login-form"><label>Token da equipe<input id="token" type="password" required autocomplete="off"></label><button>Entrar</button></form><p class="muted">O token fica apenas nesta página e é apagado ao sair ou recarregar.</p></section> <p id="status" role="status" class="notice" aria-live="polite"></p> <div id="workspace" hidden><div class="row"><nav aria-label="áreas da equipe"><a href="#agenda">Agenda</a><a href="#pacientes">Pacientes e plano</a><a href="#fila-humano">Fila humana</a><a href="#saida">Caixa de saída</a><a href="#faq">FAQ</a></nav><button id="logout" class="secondary">Sair</button></div> <section id="agenda"><h2>Agenda</h2><form id="agenda-filter"><label>Dia<input id="agenda-date" type="date" required></label><button>Consultar agenda</button></form><div id="agenda-list"></div> <details><summary>Novo agendamento</summary><form id="booking-form"><label>Paciente<select id="booking-patient" required></select></label><label>Serviço<select id="booking-service" required></select></label><label>Profissional<select id="booking-professional"><option value="">Primeiro disponível</option></select></label><label>Início<input id="booking-start" type="datetime-local" required></label><label>Modalidade<select id="booking-mode"><option value="presencial">Presencial</option><option value="online">Online</option></select></label><button>Agendar</button></form></details><div id="appointment-editor"></div></section> <section id="pacientes"><h2>Pacientes</h2><form id="patient-search"><label>Buscar por nome ou telefone<input id="search" type="search"></label><button>Buscar</button></form><div id="patient-list"></div><details><summary>Cadastrar paciente</summary><form id="patient-create"><label>Nome<input name="nome" required autocomplete="name"></label><label>Telefone<input name="telefone" type="tel" required></label><label>E-mail<input name="email" type="email"></label><label>Nascimento<input name="nascimento" type="date"></label><label class="check"><input name="marketing" type="checkbox">Consentimento para campanhas</label><button>Cadastrar</button></form></details></section> <div id="patient-detail" hidden><h2 id="patient-title"></h2><div class="patient-layout"> <section id="plano" class="full"><h2>Plano alimentar</h2><p>Preenchimento exclusivo pelo nutricionista. Salvar cria uma nova versão.</p><p id="plan-version"></p><form id="plan-form"><div id="meals" class="wide"></div><button type="button" id="add-meal" class="secondary">Adicionar refeição</button><label class="wide">Observações gerais<textarea id="plan-notes"></textarea></label><button>Salvar nova versão</button><button type="button" id="send-plan" class="secondary">Enviar plano ao paciente</button></form></section> <section id="diario" class="full"><h2>Diário e adesão</h2><form id="diary-filter"><label>De<input id="diary-from" type="date"></label><label>Até<input id="diary-until" type="date"></label><button>Filtrar diário</button></form><p id="diary-summary"></p><div id="diary-list"></div></section> <section id="pesos"><h2>Série de peso</h2><p id="weight-variation"></p><div id="weight-list"></div><form id="weight-form"><label>Peso (kg)<input id="weight" type="number" min="20" max="400" step="0.1" required></label><label>Data e hora (opcional)<input id="weight-date" type="datetime-local"></label><button>Registrar peso</button></form></section> <section id="metas"><h2>Metas e lembretes</h2><form id="goals-form"><label>Meta diária de copos (opcional)<input id="water-goal" type="number" min="1" step="1"></label><label>Horários de água, separados por vírgula<input id="water-times" placeholder="HH:MM, HH:MM"></label><label class="check"><input id="meal-reminders" type="checkbox">Lembretes das refeições autorizados</label><button>Salvar preferências</button></form></section> </div></div> <section id="fila-humano"><h2>Fila humana</h2><button id="refresh-queue" class="secondary">Atualizar fila</button><div id="queue-list"></div></section> <section id="saida"><h2>Caixa de saída</h2><div class="actions"><button id="refresh-output" class="secondary">Atualizar saída</button><button id="run-tasks">Rodar confirmações e lembretes</button></div><div id="output-list"></div></section> <section id="faq"><h2>Perguntas frequentes</h2><div id="faq-list"></div><details><summary>Adicionar orientação do consultório</summary><form id="faq-create"><label class="wide">Perguntas (uma por linha)<textarea id="faq-questions" required></textarea></label><label class="wide">Resposta<textarea id="faq-answer" required></textarea></label><button>Salvar orientação</button></form></details></section> </div></main><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html> 
